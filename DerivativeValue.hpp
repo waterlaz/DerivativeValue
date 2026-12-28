@@ -384,24 +384,28 @@ DValue<V>& operator/= (DValue<V>& a, const DValue<V>& b)
 
 template<typename V>
 DValue<V> sin(const DValue<V>& x){
+    using std::sin; using std::cos;
     return DValue<V>(sin(x.value),
                      cos(x.value) * x.gradient);
 }
 
 template<typename V>
 DValue<V> cos(const DValue<V>& x){
+    using std::sin; using std::cos;
     return DValue<V>(cos(x.value),
                      -sin(x.value) * x.gradient);
 }
 
 template<typename V>
 DValue<V> atan(const DValue<V>& x){
+    using std::atan;
     return DValue<V>(atan(x.value),
                      1.0/(1+x.value*x.value) * x.gradient);
 }
 
 template<typename V>
 DValue<V> sqrt(const DValue<V>& x){
+    using std::sqrt;
     return DValue<V>(sqrt(x.value),
                      1.0/2.0/sqrt(x.value) * x.gradient);
 }
@@ -409,6 +413,7 @@ DValue<V> sqrt(const DValue<V>& x){
 
 template<typename V>
 DValue<V> log(const DValue<V>& x){
+    using std::log;
     return DValue<V>(log(x.value),
                      x.gradient / x.value);
 }
